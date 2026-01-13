@@ -59,8 +59,10 @@ class Schema
     /**
      * Alternatively, provide individual top-level schema keywords.
      * These are used if $definition is null.
+     *
+     * @var string|list<string>|null
      */
-    public ?string $type = null;
+    public string|array|null $type = null;
     public ?string $description = null;
     public mixed $default = null;
     /**
@@ -106,7 +108,7 @@ class Schema
 
     /**
      * @param ?array<string, mixed>          $definition           A complete JSON schema array. If provided, other parameters are ignored.
-     * @param ?string                        $type                 the JSON schema type
+     * @param string|list<string>|null       $type                 the JSON schema type
      * @param ?string                        $description          description of the element
      * @param ?array<int, float|string|int>  $enum                 allowed enum values
      * @param ?string                        $format               String format (e.g., 'date-time', 'email').
@@ -128,7 +130,7 @@ class Schema
      */
     public function __construct(
         ?array $definition = null,
-        ?string $type = null,
+        string|array|null $type = null,
         ?string $description = null,
         ?array $enum = null,
         ?string $format = null,
